@@ -20,9 +20,12 @@
   },
   "permissions": {
     "allow": [
+      "Bash(flow-baseline --status:*)",
       "Bash(flow-check-blocking-findings:*)",
+      "Bash(flow-check-hotfix-version:*)",
       "Bash(flow-check-milestone-scope-drift:*)",
       "Bash(flow-check-plan-state:*)",
+      "Bash(flow-check-required-checks:*)",
       "Bash(flow-check-review-posted:*)",
       "Bash(flow-check-version-newer:*)",
       "Bash(flow-check-wip-markers:*)",
@@ -30,10 +33,13 @@
       "Bash(flow-find-milestone-branch:*)",
       "Bash(flow-labels --missing:*)",
       "Bash(flow-ledger-items-for-files:*)",
+      "Bash(flow-machine-check:*)",
       "Bash(flow-milestone-count:*)",
+      "Bash(flow-plugins --status:*)",
       "Bash(flow-poll-review-posted:*)",
       "Bash(flow-project-check:*)",
       "Bash(flow-project-fact:*)",
+      "Bash(flow-repo-settings --status:*)",
       "Bash(flow-repo:*)",
       "Bash(flow-resolve-base-branch:*)",
       "Bash(flow-review-fingerprint:*)",
@@ -49,9 +55,7 @@
       "Bash(npm run lint)",
       "Bash(npm run lint:*)",
       "Bash(yamllint -s .)",
-      "Bash(actionlint)",
-      "Bash(flow-baseline --status:*)",
-      "Bash(flow-plugins:*)"
+      "Bash(actionlint)"
     ],
     "deny": [
       "Skill(commit-commands:commit-push-pr)",
