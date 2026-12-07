@@ -15,6 +15,7 @@ with its own version numbers; each release notes the upstream
 - Dev dependencies: an npm override lifts `re2js` 2.8.6 → `^2.8.7` (Dependabot alert #8, quadratic-time denial of service). `markdownlint` 0.42.0 pins 2.8.6 exactly, so Dependabot cannot fix it. The package is not in the image.
 - Dev dependencies: npm overrides lift `minimatch` 10.2.6 → `^11.0.4` and `glob` 13.0.6 → `^14.0.3` (moderate advisories GHSA-g3hv-75wg-m249 and GHSA-3g3m-2fjr-6pw4). `eslint` and `htmlhint` pin the old major versions. Neither package is in the image.
 - Dev dependencies: the `minimatch` override moves to `^11.0.10` (Dependabot alert #13, quadratic compile time) and the `glob` override to `^14.0.6` (Dependabot alert #11, `ignore` patterns without the brace-expansion limit). Neither package is in the image.
+- Docker: the build image moves to `maven:3.10-eclipse-temurin-25`. Dependabot no longer opens PRs for the `maven` image, because it proposed non-LTS JDK versions. Update that tag by hand.
 
 ## [1.4.0] — 2026-10-11
 

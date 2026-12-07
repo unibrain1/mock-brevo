@@ -65,12 +65,9 @@ updates:
     assignees: [unibrain1]
     open-pull-requests-limit: 2
     # The project targets Java 25 LTS. JDK 26-28 are not LTS releases. A move to the next LTS is a person's decision, not a Dependabot PR.
-    # Dependabot reads maven:3.9-eclipse-temurin-25 as version 3.9 with a suffix, so semver-major does not stop a JDK change there. The tags are listed by name.
+    # All maven updates are ignored. The JDK version is in the tag suffix, so semver-major does not stop a JDK change, and a list of tag names misses each new Maven version.
+    # Update the maven tag in the Dockerfile by hand.
     ignore:
       - dependency-name: eclipse-temurin
         update-types: ["version-update:semver-major"]
       - dependency-name: maven
-        versions:
-          - "3.9-eclipse-temurin-26"
-          - "3.9-eclipse-temurin-27"
-          - "3.9-eclipse-temurin-28"
