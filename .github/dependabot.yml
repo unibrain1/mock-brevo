@@ -50,8 +50,15 @@ updates:
       timezone: America/Los_Angeles
     cooldown:
       default-days: 7
+      exclude: ["unibrain1/*"]
     assignees: [unibrain1]
     open-pull-requests-limit: 3
+    # A PR that moves the devkit pin merges only at a milestone boundary, so it gets its own group.
+    groups:
+      devkit:
+        patterns: ["unibrain1/devkit*"]
+      actions:
+        patterns: ["*"]
 
   - package-ecosystem: docker
     directory: /
