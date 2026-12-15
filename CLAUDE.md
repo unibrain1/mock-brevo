@@ -48,7 +48,7 @@ The tooling needs Node `^22.22.2 || ^24.15.0 || >=26` (`engines` in `package.jso
 
 Read the exit code of every lint and test command. Do not pipe them through `tail` or `grep` in a way that hides a failure: `npx markdownlint-cli2 … | tail -1` reported success while it had an error, and CI caught it later.
 
-CI (`.github/workflows/`): `ci.yml` (Java lint + API tests, Playwright UI tests, Docker smoke), `lint.yml` (web/docs, YAML, actionlint, hadolint), `secrets-scan.yml` (caller of the shared devkit `secrets-scan.yml` on `@main`, check `secrets-scan / trufflehog`), `claude-code-review.yml` and `claude.yml` (callers of the shared devkit workflows `claude-review.yml` and `claude.yml` on `@main`, see <https://github.com/unibrain1/devkit/blob/main/docs/ci-workflows.md>); both need the `CLAUDE_CODE_OAUTH_TOKEN` secret. SpotBugs exclusions live in `spotbugs-exclude.xml`; add a reason for each.
+CI (`.github/workflows/`): `ci.yml` (Java lint + API tests, Playwright UI tests, Docker smoke), `lint.yml` (web/docs, YAML, actionlint, hadolint), `secrets-scan.yml` (caller of the shared devkit `secrets-scan.yml`, check `secrets-scan / trufflehog`), `claude-code-review.yml` and `claude.yml` (callers of the shared devkit workflows `claude-review.yml` and `claude.yml`, see <https://github.com/unibrain1/devkit/blob/main/docs/ci-workflows.md>); both need the `CLAUDE_CODE_OAUTH_TOKEN` secret. Each caller pins the devkit workflow to a commit SHA (`@<sha> # v1.6.0`), as the baseline template does. Dependabot moves the pin in its own PR, and a person merges that PR at a milestone boundary. SpotBugs exclusions live in `spotbugs-exclude.xml`; add a reason for each.
 
 The review checks are in `.claude/rules/api-review.md` and `.claude/rules/admin-ui.md`. They repeat rules from this file and from `.claude/skills/`. When you change one of these rules, also change the rules file.
 
@@ -148,7 +148,7 @@ Add a new Brevo endpoint with the `add-endpoint` skill. Match Brevo JSON field n
 - **Brevo doc links use kebab-case slugs** (`get-transac-blocked-contacts`). Brevo renames reference pages from time to time. After you change `DOC_ROUTES` in `app.js`, run `scripts/check-doc-links.sh`: it requests every slug and exits 1 if one does not return 200.
 - **Don't actually send email.** `POST /v3/smtp/email` stores the payload and returns a synthetic `messageId`. The only outbound mail path is the opt-in `SmtpForwarder` (`MOCK_SMTP_ENABLED`, off by default), meant for a local catcher such as Mailpit; don't add any other transport or enable it by default.
 
-<!-- flow:begin rev 1 -->
+<!-- flow:begin rev 3 -->
 ## Developer workflow (flow)
 
 Branches: `main` ← `milestone/vX.Y.Z` ← `issue/NNN-slug`. One PR for each
@@ -164,7 +164,13 @@ issue, to the milestone branch. A hotfix branches from `main` (the
 
 Hand-offs: start the next command through the Skill tool only when both
 commands declare the same `model:`. Otherwise, tell the user to type it.
-At an issue or milestone boundary, recommend `/clear` first.
+At an issue or milestone boundary, recommend `/clear` first. Between
+commands of one issue, do not recommend `/clear`.
+
+Commit messages: the first line is a short summary, in the imperative, of
+exactly what changed. Then a blank line, then why it changed and the
+context. Add one line that names anything you could not verify. Never write
+"fix bug" or "update code".
 
 Project facts for these commands are in `.claude/project.md`. The full
 method is in the `flow:workflow` skill.

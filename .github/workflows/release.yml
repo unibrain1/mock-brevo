@@ -107,13 +107,3 @@ jobs:
 
       - name: Image digest
         run: echo "Pushed digest=${{ steps.build.outputs.digest }}"
-
-      - name: Sync README to Docker Hub
-        if: env.HAS_DOCKERHUB == 'true'
-        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-          repository: cboleis/mock-brevo
-          short-description: "Local mock of the Brevo (ex-Sendinblue) transactional API. Not affiliated with Brevo SAS."
-          readme-filepath: ./README.md
