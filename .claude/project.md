@@ -9,3 +9,4 @@ backticks. The keys are in
 - lint: `npm run lint && yamllint -s . && actionlint`
 - deploy: see the `release` skill (`.claude/skills/release/SKILL.md`)
 - plans: `docs/plans`
+- release_notes: `docs/releases/{version}.md`
