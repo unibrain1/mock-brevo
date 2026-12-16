@@ -148,7 +148,7 @@ Add a new Brevo endpoint with the `add-endpoint` skill. Match Brevo JSON field n
 - **Brevo doc links use kebab-case slugs** (`get-transac-blocked-contacts`). Brevo renames reference pages from time to time. After you change `DOC_ROUTES` in `app.js`, run `scripts/check-doc-links.sh`: it requests every slug and exits 1 if one does not return 200.
 - **Don't actually send email.** `POST /v3/smtp/email` stores the payload and returns a synthetic `messageId`. The only outbound mail path is the opt-in `SmtpForwarder` (`MOCK_SMTP_ENABLED`, off by default), meant for a local catcher such as Mailpit; don't add any other transport or enable it by default.
 
-<!-- flow:begin rev 3 -->
+<!-- flow:begin rev 4 -->
 ## Developer workflow (flow)
 
 Branches: `main` ← `milestone/vX.Y.Z` ← `issue/NNN-slug`. One PR for each
@@ -157,8 +157,7 @@ issue, to the milestone branch. A hotfix branches from `main` (the
 
 ```text
 /flow:plan-milestone → /flow:start-milestone
-  per issue: /flow:start-issue → /flow:execute-plan → /commit → /flow:review-pr
-             → /flow:commit-push-pr → /flow:address-pr-comments → /flow:finish-issue
+  per issue: /flow:start-issue → /flow:execute-plan → /flow:review-pr → /flow:ship-issue
 /flow:finish-milestone → /flow:review-milestone → /flow:release-milestone
 ```
 
