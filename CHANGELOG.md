@@ -8,6 +8,7 @@ with its own version numbers; each release notes the upstream
 
 ## [Unreleased]
 
+- CI: the devkit callers pin the v1.7.1 commit (`7ce2aa0`).
 - CI: the `github-actions` entry in `dependabot.yml` gets the devkit baseline groups: `devkit` (`unibrain1/devkit*`) and `actions` (`*`). A devkit pin bump now has its own PR, which a person merges at a milestone boundary. The cooldown skips `unibrain1/*` releases. The schedule, assignee, PR limit and the other ecosystems stay.
 - CI: `claude-code-review.yml`, `claude.yml` and `secrets-scan.yml` pin the devkit workflows to the v1.6.0 commit (`0a8f66d`) instead of `@main`, as the devkit baseline does. `secrets-scan.yml` keeps its `permissions: contents: read` block.
 - CI: `release.yml` no longer syncs the README to Docker Hub (`peter-evans/dockerhub-description` removed). The Docker Hub image push and login stay, and run only when the Docker Hub secrets exist. The devkit `dependabot-automerge.yml` caller has no `exclude:` input, so the default exclude list must cover each action in `release.yml`.
