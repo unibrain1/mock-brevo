@@ -42,7 +42,8 @@
       "Bash(npm run lint:*)",
       "Bash(yamllint -s .)",
       "Bash(actionlint)",
-      "Bash(flow-run-key:*)"
+      "Bash(flow-run-key:*)",
+      "Bash(flow-unstarted-milestones:*)"
     ],
     "deny": [
       "Skill(commit-commands:commit-push-pr)",
