@@ -43,7 +43,8 @@
       "Bash(yamllint -s .)",
       "Bash(actionlint)",
       "Bash(flow-run-key:*)",
-      "Bash(flow-unstarted-milestones:*)"
+      "Bash(flow-unstarted-milestones:*)",
+      "Bash(flow-unreleased-milestones:*)"
     ],
     "deny": [
       "Skill(commit-commands:commit-push-pr)",
