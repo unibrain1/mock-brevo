@@ -10,3 +10,5 @@ backticks. The keys are in
 - deploy: see the `release` skill (`.claude/skills/release/SKILL.md`)
 - plans: `docs/plans`
 - release_notes: `docs/releases/{version}.md`
+- deploy_on: `image`
+- private_paths: `docs/plans`
