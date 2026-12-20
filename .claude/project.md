@@ -12,3 +12,4 @@ backticks. The keys are in
 - release_notes: `docs/releases/{version}.md`
 - deploy_on: `image`
 - private_paths: `docs/plans`
+- family: `container-ghcr`
