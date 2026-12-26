@@ -8,6 +8,7 @@ with its own version numbers; each release notes the upstream
 
 ## [Unreleased]
 
+- Dev dependencies: the `re2js` npm override is removed. `markdownlint` 0.42.2 pins `re2js` 2.9.1, which is newer than the patched 2.8.7. The `katex` override stays.
 - CI: the shared workflows move from `unibrain1/devkit` to the public repo `unibrain1/ci`, pinned to v1.13.0 (`728683e`). The Dependabot group `devkit` is now `ci` (`unibrain1/ci*`).
 - CI: the devkit callers pin the v1.7.1 commit (`7ce2aa0`).
 - CI: the `github-actions` entry in `dependabot.yml` gets the devkit baseline groups: `devkit` (`unibrain1/devkit*`) and `actions` (`*`). A devkit pin bump now has its own PR, which a person merges at a milestone boundary. The cooldown skips `unibrain1/*` releases. The schedule, assignee, PR limit and the other ecosystems stay.
