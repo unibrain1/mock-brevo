@@ -78,3 +78,13 @@ updates:
       - dependency-name: eclipse-temurin
         update-types: ["version-update:semver-major"]
       - dependency-name: maven
+
+  # docker-compose.yml builds the image here. It has no registry image to update.
+  # The limit of 0 only marks the folder as covered. Security updates still run.
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 0
