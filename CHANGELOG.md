@@ -8,7 +8,11 @@ with its own version numbers; each release notes the upstream
 
 ## [Unreleased]
 
-- CI (#112): `container-image.yml`, a caller of the shared `unibrain1/ci` workflow, replaces `release.yml`. A published GitHub release now publishes the image, and a tag push alone publishes nothing. A push to `main` publishes `edge` and `sha-<commit>`. `scripts/smoke-test.sh` tests the image before it gets a tag. The image no longer gets the `<major>` or `main` tag, the `io.github.unibrain1.upstream-version` label, SBOM or provenance, and it does not go to Docker Hub.
+## [1.4.1] — 2026-12-30
+
+Fork release, based on upstream 1.0.0. The image is now published by the shared container workflow. The app does not change.
+
+- CI (#112): `container-image.yml`, a caller of the shared `unibrain1/ci` workflow, replaces `release.yml`. A published GitHub release now publishes the image, and a tag push alone publishes nothing. A push to `main` publishes `edge` and `sha-<commit>`. `scripts/smoke-test.sh` tests the image before it gets a tag. The image no longer gets the `<major>` or `main` tag, the `io.github.unibrain1.upstream-version` label or an SBOM, and it does not go to Docker Hub. It still has the BuildKit default provenance.
 - Docker (#112): the build args are `VERSION`, `REVISION` and `CREATED`. `IMAGE_VERSION` and `SOURCE_URL` are removed. Each `FROM` is pinned by digest.
 - Dev dependencies: the `re2js` npm override is removed. `markdownlint` 0.42.2 pins `re2js` 2.9.1, which is newer than the patched 2.8.7. The `katex` override stays.
 - CI: the shared workflows move from `unibrain1/devkit` to the public repo `unibrain1/ci`, pinned to v1.13.0 (`728683e`). The Dependabot group `devkit` is now `ci` (`unibrain1/ci*`).
