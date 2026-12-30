@@ -10,7 +10,7 @@ backticks. The keys are in
 - deploy: see the `release` skill (`.claude/skills/release/SKILL.md`)
 - plans: `docs/plans`
 - release_notes: `docs/releases/{version}.md`
-- deploy_on: `image`
+- deploy_on: `push`
 - private_paths: `docs/plans`
 - family: `container-ghcr`
 - required_checks: `Admin UI tests (Playwright), image / Build, image / Lint (Dockerfile), GitHub Actions workflows, YAML, semgrep-cloud-platform/scan, GitGuardian Security Checks, secrets-scan / trufflehog`
