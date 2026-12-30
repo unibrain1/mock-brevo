@@ -1,0 +1,30 @@
+# Caller of the shared container workflow in unibrain1/ci. It lints the
+# Dockerfile, builds the image and runs scripts/smoke-test.sh. A published
+# GitHub release publishes the version, and a push to main publishes edge. For
+# the tags of each event, see docs/ci-workflows.md in unibrain1/ci.
+# The job id gives the check names "image / Lint (Dockerfile)" and
+# "image / Build". .claude/project.md lists them as required checks.
+name: Container image
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+# All release runs share the group "release", so two releases cannot race for
+# latest. A new commit on a PR stops the old PR run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'release' && 'release' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    permissions:
+      contents: read
+      packages: write
+    uses: unibrain1/ci/.github/workflows/container-image.yml@24b761fb8f77bee0f61ed8e1db0dfa80c8701c38 # v1.14.1

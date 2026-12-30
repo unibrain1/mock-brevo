@@ -2,9 +2,9 @@
 # new_version.sh — bumps mock-brevo's version, updates CHANGELOG.md, commits,
 # and creates + pushes the release tag v<version>.
 #
-# Pushing the tag triggers the GitHub Actions release workflow, which builds
-# the multi-arch Docker image and publishes it to GHCR (ghcr.io/<owner>/mock-brevo)
-# and Docker Hub (cboleis/mock-brevo), plus syncs the README to Docker Hub.
+# A tag push publishes nothing. After the push, create a GitHub release for the
+# tag. The release starts container-image.yml, which publishes the image to GHCR
+# (ghcr.io/<owner>/mock-brevo).
 #
 # Usage:
 #   scripts/new_version.sh                         # prompts for the new version
@@ -279,7 +279,7 @@ else
     echo "  → git push origin <branch> && git push origin $TAG"
     exit 1
   fi
-  step "6. Pushing branch + tag to origin (triggers GHA release workflow)"
+  step "6. Pushing branch + tag to origin (no image yet)"
   git push origin "$CURRENT_BRANCH"
   git push origin "$TAG"
   REMOTE=$(git remote get-url origin | sed -E 's#\.git$##; s#^git@github\.com:#https://github.com/#')
@@ -288,12 +288,11 @@ fi
 
 # --- summary --------------------------------------------------------------
 echo
-ok "Release $NEW_VERSION queued"
+ok "Version $NEW_VERSION tagged"
 echo
 if [ "$NO_PUSH" != "true" ] && git remote get-url origin >/dev/null 2>&1; then
   OWNER=$(git remote get-url origin | sed -E 's#\.git$##; s#^git@github\.com:##; s#^https://github\.com/##' | cut -d/ -f1)
-  echo "The release workflow will publish:"
-  echo "  ghcr.io/$OWNER/mock-brevo:$NEW_VERSION (+ :latest)"
-  echo "  cboleis/mock-brevo:$NEW_VERSION         (+ :latest)"
-  echo "and sync the README to https://hub.docker.com/r/cboleis/mock-brevo"
+  echo "To publish the image, create the GitHub release:"
+  echo "  gh release create $TAG --repo $OWNER/mock-brevo --verify-tag --title $TAG --generate-notes"
+  echo "The release publishes ghcr.io/$OWNER/mock-brevo:$NEW_VERSION"
 fi

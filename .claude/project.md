@@ -13,4 +13,4 @@ backticks. The keys are in
 - deploy_on: `image`
 - private_paths: `docs/plans`
 - family: `container-ghcr`
-- required_checks: `Admin UI tests (Playwright), Docker build smoke, Dockerfile, GitHub Actions workflows, YAML, semgrep-cloud-platform/scan, GitGuardian Security Checks, secrets-scan / trufflehog`
+- required_checks: `Admin UI tests (Playwright), image / Build, image / Lint (Dockerfile), GitHub Actions workflows, YAML, semgrep-cloud-platform/scan, GitGuardian Security Checks, secrets-scan / trufflehog`

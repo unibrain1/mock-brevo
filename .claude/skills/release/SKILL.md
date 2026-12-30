@@ -8,16 +8,10 @@ description: "Release a new version of the mock-brevo fork. Use when you bump th
 The fork uses its own SemVer (see README "Fork versions"); `pom.xml` `<upstream.version>` records the upstream base.
 
 1. Collect changes under `## [Unreleased]` in `CHANGELOG.md` as you go. In a PR, bump with upstream's script: `scripts/new_version.sh 1.1.0 --bump-only`. Run it **without** `-m`: then it moves the `[Unreleased]` content under the new version (with `-m` it inserts a new section and leaves `[Unreleased]` behind). It updates `pom.xml` and `CHANGELOG.md` without committing, and calls `./mvnw`, so run it where Java 25 is available (or in `eclipse-temurin:25-jdk`). Then edit the entry to state the upstream base, and add the version to the README's "Fork versions" table.
-2. Merge the PR, then tag `main`: `git tag -a v1.1.0 -m "…" && git push origin v1.1.0`. `release.yml` publishes `1.1.0`, `1.1`, `1` and `latest`; `latest` only ever comes from a release tag (a manual `workflow_dispatch` run from `main` publishes just a `main` tag; its `version` input sets only the `IMAGE_VERSION` build-arg, not the image tags).
-3. Only tag forward: re-running an older release moves `latest` back to it.
+2. Merge the PR. Then create the GitHub release on `main`: `gh release create v1.5.0 --repo unibrain1/mock-brevo --target main --title v1.5.0 --notes-file <file>`. A tag push alone publishes nothing.
+3. `container-image.yml` publishes `1.5.0`, `1.5` and `latest`. It moves `1.5` and `latest` only for the highest version. A pre-release `v1.5.0-rc.1` publishes `1.5.0-rc.1` only.
 
-Only the tag push runs `release.yml`, so CI does not test its steps. Before you tag, run the step that reads the upstream base on the branch you tag. It must print exactly one version. The command is a copy of the `upstream` step in `release.yml`; if you change one, change the other:
-
-```bash
-sed -n 's:.*<upstream.version>\([^$<][^<]*\)</upstream.version>.*:\1:p' pom.xml | head -n1
-```
-
-`pom.xml` has a second `<upstream.version>` line (`${upstream.version}`, in the `build-info` config). This broke the `v1.1.0` run, and the step now skips values that start with `$`. If a release run fails **before** it publishes an image (check `docker manifest inspect ghcr.io/unibrain1/mock-brevo:<version>`), fix it on `main`, delete the remote tag and tag again. If it published anything, release the next patch version instead.
+The release tag must agree with `<version>` in `pom.xml`, or `scripts/smoke-test.sh` fails and the image gets no tag. If a run fails **before** it adds the version tag (check `docker manifest inspect ghcr.io/unibrain1/mock-brevo:<version>`), fix it on `main`, delete the release and its tag, and create the release again. If the version tag exists, release the next patch version instead.
 
 Follow the remote rules in root `CLAUDE.md` ("Releasing (this fork)"): keep only the `origin` remote, and pass `--repo unibrain1/mock-brevo` to `gh` write commands.
 

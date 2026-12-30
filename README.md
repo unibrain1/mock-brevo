@@ -176,9 +176,9 @@ The admin web UI is available in **French** and **English**. The initial languag
 
 ## Fork versions
 
-This fork has its own [Semantic Versioning](https://semver.org/): new features bump the minor version, fixes the patch version, breaking API changes the major version. Its version numbers are independent of upstream's, so fork `1.1.0` is **not** upstream `1.1.0`. Each release records the upstream version it's based on in the [CHANGELOG](CHANGELOG.md) and in the image label `io.github.unibrain1.upstream-version`.
+This fork has its own [Semantic Versioning](https://semver.org/): new features bump the minor version, fixes the patch version, breaking API changes the major version. Its version numbers are independent of upstream's, so fork `1.1.0` is **not** upstream `1.1.0`. Each release records the upstream version it's based on in the [CHANGELOG](CHANGELOG.md) and in the admin UI header.
 
-Images are published as `ghcr.io/unibrain1/mock-brevo:<version>`, plus `<major>.<minor>`, `<major>` and `latest`. Pin a full version in anything automated.
+Images are published as `ghcr.io/unibrain1/mock-brevo:<version>`, plus `<major>.<minor>` and `latest`, when you publish a GitHub release. Each push to `main` publishes `edge` and `sha-<commit>`. The `<major>` tag stops at `1.4.0`. Pin a full version in anything automated.
 
 | Fork version | Based on upstream | Notes |
 |---|---|---|
