@@ -8,6 +8,8 @@ with its own version numbers; each release notes the upstream
 
 ## [Unreleased]
 
+- Project facts: `deploy_on` is now `push`, so the Repo Pulse board shows a published release as Live. The host of the board cannot see the development hosts that run this image.
+
 ## [1.4.1] — 2026-12-30
 
 Fork release, based on upstream 1.0.0. The image is now published by the shared container workflow. The app does not change.
